@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-crypto-pulse
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init crypto-pulse
+      fi
+      go mod tidy
+      go build -o crypto-pulse .
+    startCommand: ./crypto-pulse
